@@ -12,8 +12,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
-    sourceSets["main"].kotlin.srcDir("../../../salidas/android")
-    sourceSets["main"].res.srcDir("../../../salidas/android/res")
 }
 
 dependencies {

@@ -33,6 +33,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Copiar las salidas al proyecto de prueba
+        run: |
+          cp salidas/android/ArcanosTema.kt pruebas/android/tema/src/main/kotlin/
+          cp -r salidas/android/res pruebas/android/tema/src/main/
       - name: Compilar ArcanosTema.kt y los recursos XML
         working-directory: pruebas/android
         run: |
