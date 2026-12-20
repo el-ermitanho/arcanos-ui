@@ -13,9 +13,12 @@ export function primeraFamilia(pila) {
 
 /** Pesos que usan los estilos de cada familia, ordenados y sin repetir. */
 export function pesosPorFamilia(t) {
-  const pesos = {};
-  for (const e of t.estilos) (pesos[e.familia] ??= new Set()).add(e.peso);
-  return Object.fromEntries(Object.entries(pesos).map(([f, s]) => [f, [...s].sort((a, b) => a - b)]));
+  const pesos = new Map();
+  for (const e of t.estilos) {
+    if (!pesos.has(e.familia)) pesos.set(e.familia, new Set());
+    pesos.get(e.familia).add(e.peso);
+  }
+  return Object.fromEntries([...pesos].map(([f, s]) => [f, [...s].sort((a, b) => a - b)]));
 }
 
 const CAMPOS = ["sans", "carta", "mono"];

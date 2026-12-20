@@ -64,3 +64,23 @@ test("INTEGRAR.md usa los mismos nombres que generan las salidas", () => {
   assert.ok(fuentes.includes("fun arcanosFamiliasGoogle("));
   assert.ok(guia.includes('rootProject.file("tema/arcanos-ui/salidas/android")'));
 });
+
+test("un byte nulo o inválido en el archivo no hace que grep lo salte", () => {
+  const dir = app({ "src/ui/Bin.kt": "val c = Color(0xFF112233) // \u0000\nval t = 12f.sp\n" });
+  try {
+    const r = correr(dir);
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /Bin\.kt:1:/);
+    assert.match(r.stdout, /Bin\.kt:2:/);
+  } finally { rmSync(dir, { recursive: true }); }
+});
+
+test("Color( con espacios o con argumento con nombre también se detecta", () => {
+  const dir = app({ "src/ui/Esp.kt": "val a = Color( 0xFF112233 )\nval b = Color(color = 0xFF112233)\n" });
+  try {
+    const r = correr(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /Esp\.kt:1:/);
+    assert.match(r.stdout, /Esp\.kt:2:/);
+  } finally { rmSync(dir, { recursive: true }); }
+});

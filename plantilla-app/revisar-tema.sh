@@ -21,7 +21,7 @@ revisar() { # $1 = patrón, $2 = explicación
   local hallazgos estado
   # Se filtra por la ruta (lo que va antes del primer «:»), no por la línea entera:
   # un comentario «// /ui/tema/» no exime una línea.
-  hallazgos="$(grep -rnE --include='*.kt' "$1" "$carpeta")"
+  hallazgos="$(grep -arnE --include='*.kt' "$1" "$carpeta")"
   estado=$?
   if [ "$estado" -gt 1 ]; then
     echo "No se pudo leer el código en $carpeta (grep terminó con $estado)."
@@ -35,8 +35,8 @@ revisar() { # $1 = patrón, $2 = explicación
   fi
 }
 
-revisar 'Color\(0x[0-9A-Fa-f_]+\)' "Colores a mano (usa MaterialTheme.colorScheme o Arcanos.colores)"
-revisar '[0-9]\.sp\b' "Tamaños de texto a mano (usa MaterialTheme.typography o Arcanos.estilos)"
+revisar 'Color\([^)]*0x[0-9A-Fa-f_]+' "Colores a mano (usa MaterialTheme.colorScheme o Arcanos.colores)"
+revisar '[0-9]f?\.sp\b' "Tamaños de texto a mano (usa MaterialTheme.typography o Arcanos.estilos)"
 
 if [ "$fallas" -eq 0 ]; then
   echo "Tema de Arcanos UI: sin colores ni tamaños a mano en $carpeta."

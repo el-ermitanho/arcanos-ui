@@ -65,3 +65,48 @@ test("Kotlin: el nombre de la familia se escapa dentro de la cadena", () => {
   const t = modelo(); t.familias.mono = '${evil()}\\"x';
   assert.ok(fuentes(t, META, certs)["android/ArcanosFuentes.kt"].includes('mono = familia("\\${evil()}\\\\\\"x", 400),'));
 });
+
+// Verificación independiente (19 dic): defectos que pasaban la validación y rompían un build.
+rechaza("espacio con decimales (C# espera int)", (j) => { j.spacing.tokens[0].value = "2.5px"; }, /esp-1.*entera/);
+rechaza("altura de línea con decimales", (j) => { j.type.groups[0].styles[0].lineHeight = "20.5px"; }, /titulo-pantalla.*entera/);
+rechaza("espaciado de letras con más de dos decimales", (j) => { j.type.groups[0].styles[0].letterSpacing = "0.0000001px"; }, /titulo-pantalla.*dos decimales/);
+rechaza("color llamado como la clase del tema en C#", (j) => { j.color.tokens[0].name = "claro"; }, /reservado «claro»/);
+rechaza("color llamado como palabra clave de Kotlin", (j) => { j.color.tokens[0].name = "in"; }, /reservado «in»/);
+rechaza("dos nombres que chocan al convertirse", (j) => { j.color.tokens[0].name = "a-1"; j.color.tokens[1].name = "a1"; }, /«a-1» y «a1» chocan/);
+rechaza("medida con el prefijo de los tamaños de texto", (j) => { j.spacing.tokens[0].name = "texto-cuerpo"; }, /texto-/);
+rechaza("nota con control bidi", (j) => { j.color.tokens[0].usage = "a\u202Eb"; }, /una sola línea/);
+rechaza("nota con espacio de ancho cero", (j) => { j.color.tokens[0].usage = "a\u200Bb"; }, /una sola línea/);
+rechaza("nota con no-carácter U+FFFE", (j) => { j.color.tokens[0].usage = "a\uFFFEb"; }, /una sola línea/);
+rechaza("nota con sustituto suelto", (j) => { j.color.tokens[0].usage = "a\uD800b"; }, /una sola línea/);
+
+test("frontera: los mensajes de error no llevan saltos de línea (no inyectan comandos en el log del CI)", () => {
+  assert.throws(() => generar(con((j) => { j.spacing.tokens[0].value = "4px\n::warning file=x::inyectado"; }), certs),
+    (e) => !/[\n\r]/.test(e.message) && /\\u000a::warning/.test(e.message));
+});
+
+test("frontera: el espaciado de letras con hasta dos decimales sigue valiendo", () => {
+  assert.doesNotThrow(() => generar(con((j) => { j.type.groups[0].styles[0].letterSpacing = "0.25px"; }), certs));
+});
+
+test("frontera: cada palabra reservada se rechaza como nombre", () => {
+  const reservadas = ["as", "break", "class", "continue", "do", "else", "false", "for", "fun", "if", "in",
+    "interface", "is", "null", "object", "package", "return", "super", "this", "throw", "true", "try",
+    "typealias", "typeof", "val", "var", "when", "while", "claro", "oscuro"];
+  for (const r of reservadas) {
+    assert.throws(() => leerTokens(JSON.parse(con((j) => { j.radius.tokens[0].name = r; }))), new RegExp(`reservado «${r}»`), r);
+  }
+});
+
+test("frontera: límites exactos de nota, pila de fuentes, peso y espaciado de letras", () => {
+  const ok = (f) => assert.doesNotThrow(() => generar(con(f), certs));
+  const no = (f, m) => assert.throws(() => generar(con(f), certs), m);
+  ok((j) => { j.color.tokens[0].usage = "x".repeat(400); });
+  ok((j) => { j.type.families.sans = Array(8).fill("A").join(", "); });
+  no((j) => { j.type.groups[0].styles[0].fontWeight = 0; }, /peso/);
+  no((j) => { j.type.groups[0].styles[0].fontWeight = 1001; }, /peso/);
+  ok((j) => { j.type.groups[0].styles[0].letterSpacing = "12.5px"; });
+  ok((j) => { j.type.groups[0].styles[0].letterSpacing = "1px"; });
+  ok((j) => { j.type.groups[0].styles[0].letterSpacing = "4096px"; });
+  no((j) => { j.type.groups[0].styles[0].letterSpacing = "4097px"; }, /dos decimales/);
+  no((j) => { j.type.groups[0].styles[0].letterSpacing = "1.5pxx"; }, /dos decimales/);
+});

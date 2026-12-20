@@ -61,3 +61,9 @@ test("varias familias sin estilos se nombran separadas por coma", () => {
   t.estilos = t.estilos.filter((e) => e.familia === "sans");
   assert.throws(() => fuentes(t, META, certs()), /familias: carta, mono$/);
 });
+
+test("pesosPorFamilia no se confunde con claves heredadas de Object", () => {
+  const t = tokens();
+  t.estilos[0].familia = "constructor";
+  assert.deepEqual(pesosPorFamilia(t).constructor, [t.estilos[0].peso]);
+});
