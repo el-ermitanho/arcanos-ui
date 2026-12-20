@@ -1,0 +1,10 @@
+node_modules/
+.stryker-tmp/
+reports/
+pruebas/android/.gradle/
+pruebas/android/build/
+pruebas/android/tema/build/
+pruebas/csharp/bin/
+pruebas/csharp/obj/
+.idea/
+.DS_Store
