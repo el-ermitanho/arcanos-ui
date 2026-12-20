@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- Arcanos UI v1 — generado desde tokens.json (sha256 75ca664cba9d), no editar. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcanos UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcanos.css">
+<style>
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 16px/24px var(--font-sans); }
+  main { max-width: 1100px; margin: 0 auto; padding: var(--esp-6) var(--esp-4) var(--esp-8); }
+  header { display: flex; flex-wrap: wrap; gap: var(--esp-4); align-items: end; justify-content: space-between; padding-bottom: var(--esp-6); border-bottom: 1px solid var(--borde); }
+  header p { margin: var(--esp-1) 0 0; color: var(--tinta-tenue); max-width: 60ch; }
+  nav { display: flex; gap: var(--esp-2); flex-wrap: wrap; }
+  nav a, nav button { font: 500 14px/20px var(--font-sans); padding: 10px 16px; border-radius: var(--radio-pill); border: 1px solid var(--borde-control); background: var(--superficie); color: var(--tinta); text-decoration: none; cursor: pointer; min-height: var(--toque-min); display: inline-flex; align-items: center; }
+  nav button[aria-pressed="true"] { background: var(--primario); color: var(--sobre-primario); border-color: var(--primario); }
+  nav a:focus-visible, nav button:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }
+  section { margin-top: var(--esp-8); }
+  h2 { margin: 0 0 var(--esp-4); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  li { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-l); padding: var(--esp-4); display: flex; flex-direction: column; gap: var(--esp-1); }
+  li p { margin: 0; color: var(--tinta-tenue); font-size: 14px; line-height: 20px; }
+  small { color: var(--tinta-tenue); }
+  code { font-family: var(--font-mono); font-size: 14px; }
+  .muestra { display: flex; height: 56px; border-radius: var(--radio-m); overflow: hidden; border: 1px solid var(--borde); margin-bottom: var(--esp-2); }
+  .muestra span { flex: 1; }
+  .estilos { grid-template-columns: 1fr; }
+  .estilo div { color: var(--tinta); }
+  .medida { flex-direction: row; align-items: center; gap: var(--esp-3); }
+  .barra { display: block; height: 16px; width: var(--v); background: var(--durazno); border-radius: 4px; flex: none; }
+  .esquina { display: block; width: 48px; height: 48px; border: 2px solid var(--primario); border-radius: var(--v); flex: none; }
+  pre { background: var(--superficie-alta); border-radius: var(--radio-m); padding: var(--esp-4); overflow-x: auto; margin: 0 0 var(--esp-3); }
+  .nota { color: var(--tinta-tenue); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="arc-nota">IX·A · <span data-es="Rama de El Ermitaño" data-en="A branch of The Hermit">Rama de El Ermitaño</span></div>
+      <h1 class="arc-carta-nombre">Arcanos UI</h1>
+      <p><span data-es="Colores, letras y medidas comunes de las apps de los Arcanos. Esta página usa el mismo arcanos.css que describe." data-en="Shared colors, type and sizes for the Arcanos apps. This page uses the same arcanos.css it describes.">Colores, letras y medidas comunes de las apps de los Arcanos. Esta página usa el mismo arcanos.css que describe.</span></p>
+    </div>
+    <nav>
+      <button type="button" id="es" aria-pressed="true">ES</button>
+      <button type="button" id="en" aria-pressed="false">EN</button>
+      <a href="https://github.com/el-ermitanho/arcanos-ui"><span data-es="Repositorio" data-en="Repository">Repositorio</span></a>
+      <a href="arcanos.css">arcanos.css</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2 class="arc-titulo-seccion"><span data-es="Colores" data-en="Colors">Colores</span></h2>
+    <p class="nota"><span data-es="Cada muestra: tema claro a la izquierda, oscuro a la derecha. Las notas de uso están en español." data-en="Each swatch: light theme on the left, dark on the right. Usage notes are in Spanish.">Cada muestra: tema claro a la izquierda, oscuro a la derecha. Las notas de uso están en español.</span></p>
+    <ul>
+      <li class="color">
+        <div class="muestra"><span style="background:#1f2a5c"></span><span style="background:#1f2a5c"></span></div>
+        <code>--noche</code>
+        <small>#1f2a5c · #1f2a5c</small>
+        <p>Azul noche de la marca. Barra superior, tarjeta destacada, íconos y cartas. En oscuro no se usa como fondo de pantalla: para eso está fondo.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#f4a582"></span><span style="background:#f4a582"></span></div>
+        <code>--durazno</code>
+        <small>#f4a582 · #f4a582</small>
+        <p>Durazno de la marca. Solo acento: la acción principal, lo seleccionado, un dato que importa. Nunca párrafos ni bordes de todo. Sobre fondo claro no sirve como texto (usa acento-texto).</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#fbf8f6"></span><span style="background:#12183a"></span></div>
+        <code>--fondo</code>
+        <small>#fbf8f6 · #12183a</small>
+        <p>Fondo de pantalla. Es el 60 % de lo que se ve: neutro y tranquilo.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#ffffff"></span><span style="background:#1d2656"></span></div>
+        <code>--superficie</code>
+        <small>#ffffff · #1d2656</small>
+        <p>Tarjetas, hojas y diálogos sobre fondo.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#f1ece8"></span><span style="background:#222c60"></span></div>
+        <code>--superficie-alta</code>
+        <small>#f1ece8 · #222c60</small>
+        <p>Campos de texto, filas seleccionadas, zonas hundidas dentro de una tarjeta.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#e4ddd8"></span><span style="background:#2e3a75"></span></div>
+        <code>--borde</code>
+        <small>#e4ddd8 · #2e3a75</small>
+        <p>Separadores y contorno de tarjetas cuando hace falta. Decorativo: no para controles.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#8a8fa8"></span><span style="background:#6e78ae"></span></div>
+        <code>--borde-control</code>
+        <small>#8a8fa8 · #6e78ae</small>
+        <p>Contorno de campos, interruptores apagados y casillas (≥3:1).</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#1b2040"></span><span style="background:#ece6f2"></span></div>
+        <code>--tinta</code>
+        <small>#1b2040 · #ece6f2</small>
+        <p>Texto principal y títulos.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#555b7a"></span><span style="background:#a3abd6"></span></div>
+        <code>--tinta-tenue</code>
+        <small>#555b7a · #a3abd6</small>
+        <p>Texto secundario: ayudas, metadatos, «hace 5 min». Nunca para el texto principal.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#1f2a5c"></span><span style="background:#f4a582"></span></div>
+        <code>--primario</code>
+        <small>#1f2a5c · #f4a582</small>
+        <p>Botón principal (uno por pantalla), interruptor encendido, pestaña activa.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#ffffff"></span><span style="background:#1f2a5c"></span></div>
+        <code>--sobre-primario</code>
+        <small>#ffffff · #1f2a5c</small>
+        <p>Texto e íconos sobre primario.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#dde1f5"></span><span style="background:#2e3b78"></span></div>
+        <code>--contenedor-primario</code>
+        <small>#dde1f5 · #2e3b78</small>
+        <p>Botón tonal, chip seleccionado, tarjeta informativa.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#1f2a5c"></span><span style="background:#fde3d6"></span></div>
+        <code>--sobre-contenedor-primario</code>
+        <small>#1f2a5c · #fde3d6</small>
+        <p>Texto sobre contenedor-primario.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#a3471f"></span><span style="background:#f4a582"></span></div>
+        <code>--acento-texto</code>
+        <small>#a3471f · #f4a582</small>
+        <p>El durazno cuando tiene que ser texto: un enlace, un número destacado, la etiqueta «Gemini».</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#fde3d6"></span><span style="background:#5a3424"></span></div>
+        <code>--contenedor-acento</code>
+        <small>#fde3d6 · #5a3424</small>
+        <p>Fondo de un aviso amable o de lo nuevo. Poca superficie.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#4a1e0a"></span><span style="background:#fde3d6"></span></div>
+        <code>--sobre-contenedor-acento</code>
+        <small>#4a1e0a · #fde3d6</small>
+        <p>Texto sobre contenedor-acento.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#b3261e"></span><span style="background:#f2b8b5"></span></div>
+        <code>--error</code>
+        <small>#b3261e · #f2b8b5</small>
+        <p>Errores reales. Nunca durazno para un error.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#f9dedc"></span><span style="background:#5c1a16"></span></div>
+        <code>--contenedor-error</code>
+        <small>#f9dedc · #5c1a16</small>
+        <p>Fondo de un mensaje de error.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#410e0b"></span><span style="background:#f9dedc"></span></div>
+        <code>--sobre-contenedor-error</code>
+        <small>#410e0b · #f9dedc</small>
+        <p>Texto sobre contenedor-error.</p>
+      </li>
+      <li class="color">
+        <div class="muestra"><span style="background:#2e6b4f"></span><span style="background:#8fd3b0"></span></div>
+        <code>--exito</code>
+        <small>#2e6b4f · #8fd3b0</small>
+        <p>Confirmaciones y estados correctos (✓ sin avisos, PC en línea).</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="arc-titulo-seccion"><span data-es="Texto" data-en="Type">Texto</span></h2>
+    <ul class="estilos">
+      <li class="estilo">
+        <div class="arc-titulo-pantalla">Calma primero, carta después</div>
+        <code>.arc-titulo-pantalla</code>
+        <small>24/32 · 600</small>
+        <p>Un título por pantalla. Compose: headlineSmall.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-titulo-seccion">Calma primero, carta después</div>
+        <code>.arc-titulo-seccion</code>
+        <small>18/24 · 600</small>
+        <p>Encabezado de sección o de tarjeta, en oración (no MAYÚSCULAS). Compose: titleMedium redefinido a 18.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-cuerpo">Calma primero, carta después</div>
+        <code>.arc-cuerpo</code>
+        <small>16/24 · 400</small>
+        <p>El texto por defecto de toda app. Compose: bodyLarge. Es el estilo de Text() cuando no se dice nada.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-cuerpo-fuerte">Calma primero, carta después</div>
+        <code>.arc-cuerpo-fuerte</code>
+        <small>16/24 · 600</small>
+        <p>El dato principal de una fila o tarjeta.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-secundario">Calma primero, carta después</div>
+        <code>.arc-secundario</code>
+        <small>14/20 · 400</small>
+        <p>Ayuda bajo una opción, descripción de tarjeta. Color tinta-tenue. Compose: bodyMedium.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-etiqueta">Calma primero, carta después</div>
+        <code>.arc-etiqueta</code>
+        <small>14/20 · 500</small>
+        <p>Botones, chips, pestañas. Compose: labelLarge.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-nota">Calma primero, carta después</div>
+        <code>.arc-nota</code>
+        <small>12/16 · 400</small>
+        <p>El mínimo. Solo metadatos y leyendas de gráficas; nunca instrucciones. Compose: bodySmall y labelSmall.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-numero-grande">72 %</div>
+        <code>.arc-numero-grande</code>
+        <small>40/44 · 600</small>
+        <p>La cifra protagonista de un widget o monitor. Con cifras tabulares (tnum) para que no salten.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-carta-nombre">La Sacerdotisa</div>
+        <code>.arc-carta-nombre</code>
+        <small>28/32 · 700</small>
+        <p>Solo en «Acerca de», la pantalla de bienvenida y el catálogo. Nunca en la interfaz de trabajo.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-carta-numero">II</div>
+        <code>.arc-carta-numero</code>
+        <small>16/20 · 600</small>
+        <p>El número romano junto al nombre de la carta.</p>
+      </li>
+      <li class="estilo">
+        <div class="arc-codigo">node generar.mjs</div>
+        <code>.arc-codigo</code>
+        <small>14/20 · 400</small>
+        <p>Comandos, claves enmascaradas, rutas. No para cifras de un monitor (usa numero-grande).</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="arc-titulo-seccion"><span data-es="Espacios" data-en="Spacing">Espacios</span></h2>
+    <ul>
+      <li class="medida"><span class="barra" style="--v:4px"></span><code>--esp-1</code><small>4px</small></li>
+      <li class="medida"><span class="barra" style="--v:8px"></span><code>--esp-2</code><small>8px</small></li>
+      <li class="medida"><span class="barra" style="--v:12px"></span><code>--esp-3</code><small>12px</small></li>
+      <li class="medida"><span class="barra" style="--v:16px"></span><code>--esp-4</code><small>16px</small></li>
+      <li class="medida"><span class="barra" style="--v:24px"></span><code>--esp-6</code><small>24px</small></li>
+      <li class="medida"><span class="barra" style="--v:32px"></span><code>--esp-8</code><small>32px</small></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="arc-titulo-seccion"><span data-es="Radios" data-en="Radii">Radios</span></h2>
+    <ul>
+      <li class="medida"><span class="esquina" style="--v:8px"></span><code>--radio-s</code><small>8px</small></li>
+      <li class="medida"><span class="esquina" style="--v:12px"></span><code>--radio-m</code><small>12px</small></li>
+      <li class="medida"><span class="esquina" style="--v:16px"></span><code>--radio-l</code><small>16px</small></li>
+      <li class="medida"><span class="esquina" style="--v:20px"></span><code>--radio-carta</code><small>20px</small></li>
+      <li class="medida"><span class="esquina" style="--v:64px"></span><code>--radio-pill</code><small>999px</small></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="arc-titulo-seccion"><span data-es="Cómo se usa" data-en="How to use it">Cómo se usa</span></h2>
+    <pre><code>&lt;link rel="stylesheet" href="https://el-ermitanho.github.io/arcanos-ui/arcanos.css"&gt;
+&lt;p class="arc-cuerpo" style="color: var(--tinta-tenue)"&gt;…&lt;/p&gt;</code></pre>
+    <pre><code>ArcanosTema(familias = arcanosFamiliasGoogle(R.array.arcanos_fuentes_certs)) {
+    Text("Hola")
+}</code></pre>
+    <p class="nota"><span data-es="Integración en una app Android: plantilla-app/INTEGRAR.md en el repositorio." data-en="Android app integration: plantilla-app/INTEGRAR.md in the repository.">Integración en una app Android: plantilla-app/INTEGRAR.md en el repositorio.</span></p>
+  </section>
+</main>
+<script>
+{
+  const poner = (idioma) => {
+    document.documentElement.lang = idioma;
+    for (const el of document.querySelectorAll("[data-es]")) el.textContent = el.dataset[idioma];
+    for (const b of ["es", "en"]) document.getElementById(b).setAttribute("aria-pressed", String(b === idioma));
+    try { localStorage.setItem("arcanos-ui-idioma", idioma); } catch {}
+  };
+  document.getElementById("es").addEventListener("click", () => poner("es"));
+  document.getElementById("en").addEventListener("click", () => poner("en"));
+  let guardado = null;
+  try { guardado = localStorage.getItem("arcanos-ui-idioma"); } catch {}
+  if (guardado === "en") poner("en");
+}
+</script>
+</body>
+</html>

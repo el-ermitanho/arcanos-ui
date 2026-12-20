@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { generar } from "../fuente/generador.mjs";
 import { ROLES_M3, TIPOGRAFIA_M3 } from "../fuente/salidas/kotlin.mjs";
 
-const salidas = generar(readFileSync(new URL("../tokens.json", import.meta.url), "utf8"));
+const salidas = generar(readFileSync(new URL("../tokens.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../fuente/recursos/fuentes_certs.xml", import.meta.url), "utf8"));
 const kt = salidas["android/ArcanosTema.kt"];
 
 test("Kotlin: cada color en las dos paletas con su ARGB", () => {

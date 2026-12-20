@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Uso:
-//   node generar.mjs                      escribe salidas/ desde tokens.json
-//   node generar.mjs --revisar            falla si salidas/ no está al día (para el CI)
-//   node generar.mjs --tokens <ruta> --salida <carpeta>   (lo usa la tarea de Gradle)
+//   node generar.mjs              escribe salidas/ y docs/ desde tokens.json
+//   node generar.mjs --revisar    falla si salidas/ o docs/ no están al día (para el CI)
+//   node generar.mjs --tokens <ruta> --salida <carpeta> --pagina <carpeta>
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { generar } from "./fuente/generador.mjs";
+import { generar, generarPagina } from "./fuente/generador.mjs";
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 
@@ -16,28 +16,40 @@ function opcion(args, nombre, porDefecto) {
   return i >= 0 && args[i + 1] ? resolve(args[i + 1]) : porDefecto;
 }
 
+function viejos(carpeta, archivos) {
+  return Object.entries(archivos)
+    .filter(([ruta, texto]) => !existsSync(join(carpeta, ruta)) || readFileSync(join(carpeta, ruta), "utf8") !== texto)
+    .map(([ruta]) => join(carpeta, ruta));
+}
+
+function escribir(carpeta, archivos) {
+  for (const [ruta, texto] of Object.entries(archivos)) {
+    mkdirSync(dirname(join(carpeta, ruta)), { recursive: true });
+    writeFileSync(join(carpeta, ruta), texto);
+  }
+}
+
 function principal(args) {
-  const tokens = opcion(args, "--tokens", join(aqui, "tokens.json"));
-  const salida = opcion(args, "--salida", join(aqui, "salidas"));
-  const archivos = generar(readFileSync(tokens, "utf8"));
+  const texto = readFileSync(opcion(args, "--tokens", join(aqui, "tokens.json")), "utf8");
+  const certificados = readFileSync(join(aqui, "fuente/recursos/fuentes_certs.xml"), "utf8");
+  const destinos = [
+    [opcion(args, "--salida", join(aqui, "salidas")), generar(texto, certificados)],
+    [opcion(args, "--pagina", join(aqui, "docs")), generarPagina(texto)],
+  ];
+  const total = destinos.reduce((n, [, a]) => n + Object.keys(a).length, 0);
 
   if (args.includes("--revisar")) {
-    const viejos = Object.entries(archivos)
-      .filter(([ruta, texto]) => !existsSync(join(salida, ruta)) || readFileSync(join(salida, ruta), "utf8") !== texto)
-      .map(([ruta]) => ruta);
-    if (viejos.length) {
-      console.error(`salidas/ no está al día con tokens.json. Corre «node generar.mjs». Cambian:\n  ${viejos.join("\n  ")}`);
+    const cambian = destinos.flatMap(([carpeta, archivos]) => viejos(carpeta, archivos));
+    if (cambian.length) {
+      console.error(`Las salidas no están al día con tokens.json. Corre «node generar.mjs». Cambian:\n  ${cambian.join("\n  ")}`);
       return 1;
     }
-    console.log(`salidas/ al día (${Object.keys(archivos).length} archivos).`);
+    console.log(`Salidas al día (${total} archivos).`);
     return 0;
   }
 
-  for (const [ruta, texto] of Object.entries(archivos)) {
-    mkdirSync(dirname(join(salida, ruta)), { recursive: true });
-    writeFileSync(join(salida, ruta), texto);
-  }
-  console.log(`Generados ${Object.keys(archivos).length} archivos en ${salida}`);
+  for (const [carpeta, archivos] of destinos) escribir(carpeta, archivos);
+  console.log(`Generados ${total} archivos en ${destinos.map(([c]) => c).join(" y ")}`);
   return 0;
 }
 

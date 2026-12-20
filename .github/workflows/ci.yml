@@ -20,7 +20,7 @@ jobs:
         run: node --version
       - name: Pruebas
         run: node --test pruebas/*.test.mjs
-      - name: salidas/ al día con tokens.json
+      - name: salidas/ y docs/ al día con tokens.json
         run: node generar.mjs --revisar
 
   kotlin:
@@ -33,15 +33,13 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Copiar las salidas al proyecto de prueba
-        run: |
-          cp salidas/android/ArcanosTema.kt pruebas/android/tema/src/main/kotlin/
-          cp -r salidas/android/res pruebas/android/tema/src/main/
-      - name: Compilar ArcanosTema.kt y los recursos XML
+      - name: Compilar el tema, las fuentes y los recursos como lo hace una app
         working-directory: pruebas/android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :tema:assembleDebug
+      - name: La plantilla aprueba el código de muestra
+        run: bash plantilla-app/revisar-tema.sh pruebas/android/tema/src/main
 
   csharp:
     runs-on: ubuntu-latest
