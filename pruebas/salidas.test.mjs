@@ -122,7 +122,7 @@ test("notas de uso con & < -- se escapan en XML y C#, y una nota vacía no deja 
   const { csharp } = await import("../fuente/salidas/csharp.mjs");
   const { kotlin } = await import("../fuente/salidas/kotlin.mjs");
   const t = await salidaCon((j) => { j.color.tokens[0].usage = "a & b < c -- d"; j.color.tokens[1].usage = ""; });
-  assert.match(xml(t, META)["android/res/values/arcanos_colors.xml"], /<!-- a &amp; b &lt; c - - d -->/);
+  assert.match(xml(t, META)["android/res/values/arcanos_colors.xml"], /<!-- a &amp; b &lt; c - d -->/);
   const cs = csharp(t, META)["windows/ArcanosColores.cs"];
   assert.match(cs, /<summary>a &amp; b &lt; c -- d<\/summary>/);
   assert.match(cs, /Noche = [^\n]*\n            public static readonly Color Durazno/);

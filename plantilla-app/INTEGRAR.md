@@ -61,6 +61,7 @@ En el paso de checkout del workflow:
 - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
   with:
     submodules: true
+    persist-credentials: false
 ```
 
 Y un paso que revise el tema:
@@ -74,5 +75,7 @@ Y un paso que revise el tema:
 
 - Copia `plantilla-app/dependabot.yml` (o agrega su entrada `gitsubmodule`) a `.github/dependabot.yml`.
 - Agrega el contenido de `plantilla-app/CLAUDE.md` al `CLAUDE.md` de la app.
+
+Al revisar un PR de Dependabot del submódulo, abre el enlace a los commits de Arcanos UI: el diff del PR solo muestra el SHA, no el código que cambia en `salidas/`.
 
 Desde ahí, un cambio en `tokens.json` llega así: PR de Dependabot «Tema: bump tema/arcanos-ui» → el CI compila → se fusiona → sale por OTA.

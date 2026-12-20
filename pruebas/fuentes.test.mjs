@@ -34,6 +34,8 @@ test("copia los certificados con el nombre de arreglo de Arcanos y la atribució
   assert.match(xml, /<array name="arcanos_fuentes_certs">/);
   assert.match(xml, /Licensed under the Apache License, Version 2\.0/);
   assert.doesNotMatch(xml, /com_google_android_gms_fonts_certs/);
+  assert.doesNotMatch(xml, /_dev/, "solo el certificado de producción de Play Services");
+  assert.equal((xml.match(/<item>/g) ?? []).length, 2);
 });
 
 test("rechaza un recurso de certificados sin el arreglo esperado", () => {

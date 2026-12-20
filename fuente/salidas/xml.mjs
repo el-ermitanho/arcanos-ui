@@ -1,8 +1,8 @@
 // Recursos XML de Android: para widgets RemoteViews, temas XML y vistas clásicas.
 
-import { snake, encabezado } from "../nombres.mjs";
+import { snake, encabezado, unaLinea } from "../nombres.mjs";
 
-const escapar = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/--/g, "- -");
+const escapar = (s) => unaLinea(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/-+/g, "-");
 
 function recursos(meta, filas) {
   return `<?xml version="1.0" encoding="utf-8"?>

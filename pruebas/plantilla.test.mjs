@@ -41,6 +41,16 @@ test("colores y tamaños a mano fallan y se listan con archivo y línea; ui/tema
   } finally { rmSync(dir, { recursive: true }); }
 });
 
+test("un comentario con /ui/tema/ no exime la línea, y los guiones bajos en el color no lo esconden", () => {
+  const dir = app({ "src/ui/Byp.kt": "val c = Color(0xFF112233) // /ui/tema/\nval d = Color(0xFF_11_22_33)\n" });
+  try {
+    const r = correr(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /Byp\.kt:1:/);
+    assert.match(r.stdout, /Byp\.kt:2:/);
+  } finally { rmSync(dir, { recursive: true }); }
+});
+
 test("una carpeta de código que no existe es un error claro", () => {
   const r = spawnSync("bash", [script, "/no/existe"], { encoding: "utf8" });
   assert.equal(r.status, 1);

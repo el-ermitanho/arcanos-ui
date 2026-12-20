@@ -20,12 +20,15 @@ export function pesosPorFamilia(t) {
 
 const CAMPOS = ["sans", "carta", "mono"];
 
+/** Texto seguro dentro de una cadena Kotlin "…": sin plantillas ${} ni comillas sueltas. */
+const cadenaKotlin = (s) => s.replace(/[\\"$]/g, (c) => `\\${c}`);
+
 export function fuentes(t, meta, certificadosXml) {
   const pesos = pesosPorFamilia(t);
   const faltan = CAMPOS.filter((c) => !t.familias[c] || !pesos[c]);
   if (faltan.length) throw new Error(`La salida de fuentes necesita estilos de las familias: ${faltan.join(", ")}`);
   const filas = CAMPOS.map((c) =>
-    `        ${c} = familia("${primeraFamilia(t.familias[c])}", ${pesos[c].join(", ")}),`).join("\n");
+    `        ${c} = familia("${cadenaKotlin(primeraFamilia(t.familias[c]))}", ${pesos[c].join(", ")}),`).join("\n");
 
   const kt = `// ${encabezado(meta)}
 package ${PAQUETE}
