@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arcanos UI v1 — generado desde tokens.json (sha256 75ca664cba9d), no editar. -->
+<resources>
+    <dimen name="arcanos_esp_1">4dp</dimen>
+    <dimen name="arcanos_esp_2">8dp</dimen>
+    <dimen name="arcanos_esp_3">12dp</dimen>
+    <dimen name="arcanos_esp_4">16dp</dimen>
+    <dimen name="arcanos_esp_6">24dp</dimen>
+    <dimen name="arcanos_esp_8">32dp</dimen>
+    <dimen name="arcanos_radio_s">8dp</dimen>
+    <dimen name="arcanos_radio_m">12dp</dimen>
+    <dimen name="arcanos_radio_l">16dp</dimen>
+    <dimen name="arcanos_radio_carta">20dp</dimen>
+    <dimen name="arcanos_radio_pill">999dp</dimen>
+    <dimen name="arcanos_toque_min">48dp</dimen>
+    <dimen name="arcanos_ancho_texto">600dp</dimen>
+    <dimen name="arcanos_texto_titulo_pantalla">24sp</dimen>
+    <dimen name="arcanos_texto_titulo_seccion">18sp</dimen>
+    <dimen name="arcanos_texto_cuerpo">16sp</dimen>
+    <dimen name="arcanos_texto_cuerpo_fuerte">16sp</dimen>
+    <dimen name="arcanos_texto_secundario">14sp</dimen>
+    <dimen name="arcanos_texto_etiqueta">14sp</dimen>
+    <dimen name="arcanos_texto_nota">12sp</dimen>
+    <dimen name="arcanos_texto_numero_grande">40sp</dimen>
+    <dimen name="arcanos_texto_carta_nombre">28sp</dimen>
+    <dimen name="arcanos_texto_carta_numero">16sp</dimen>
+    <dimen name="arcanos_texto_codigo">14sp</dimen>
+</resources>

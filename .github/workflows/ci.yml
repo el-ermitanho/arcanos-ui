@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Versión de Node
+        run: node --version
+      - name: Pruebas
+        run: node --test pruebas/*.test.mjs
+      - name: salidas/ al día con tokens.json
+        run: node generar.mjs --revisar
+
+  kotlin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Copiar las salidas al proyecto de prueba
+        run: |
+          cp salidas/android/ArcanosTema.kt pruebas/android/tema/src/main/kotlin/
+          cp -r salidas/android/res pruebas/android/tema/src/main/
+      - name: Compilar ArcanosTema.kt y los recursos XML
+        working-directory: pruebas/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :tema:assembleDebug
+
+  csharp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Compilar ArcanosColores.cs con C# 5
+        run: dotnet build pruebas/csharp/Prueba.csproj --nologo

@@ -1,0 +1,29 @@
+{
+  "_comentario": "Arcanos UI v1 — generado desde tokens.json (sha256 75ca664cba9d), no editar.",
+  "version": 1,
+  "fuenteEditor": "JetBrains Mono",
+  "claro": {
+    "fondo": "#fbf8f6",
+    "panel": "#ffffff",
+    "resalte": "#f1ece8",
+    "borde": "#e4ddd8",
+    "texto": "#1b2040",
+    "tenue": "#555b7a",
+    "acento": "#a3471f",
+    "acentoTexto": "#ffffff",
+    "error": "#b3261e",
+    "exito": "#2e6b4f"
+  },
+  "oscuro": {
+    "fondo": "#12183a",
+    "panel": "#1d2656",
+    "resalte": "#222c60",
+    "borde": "#2e3a75",
+    "texto": "#ece6f2",
+    "tenue": "#a3abd6",
+    "acento": "#f4a582",
+    "acentoTexto": "#1f2a5c",
+    "error": "#f2b8b5",
+    "exito": "#8fd3b0"
+  }
+}
