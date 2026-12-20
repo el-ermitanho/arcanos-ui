@@ -2,13 +2,13 @@
 // con inicializador ni miembros con cuerpo de expresión.
 
 import { leerHex } from "../color.mjs";
-import { pascal, encabezado } from "../nombres.mjs";
+import { pascal, encabezado, unaLinea } from "../nombres.mjs";
 
 // En Windows la letra del sistema se siente nativa (README, sección Plataformas).
 export const FAMILIAS_WINDOWS = { sans: "Segoe UI Variable Text", carta: "Georgia", mono: "Cascadia Mono" };
 
 const resumen = (texto, sangria) =>
-  texto ? `${sangria}/// <summary>${texto.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</summary>\n` : "";
+  texto ? `${sangria}/// <summary>${unaLinea(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</summary>\n` : "";
 
 function colores(t, clave) {
   return t.colores.map((c) => {

@@ -11,3 +11,6 @@ export const snake = (n) => partes(n).join("_");
 export function encabezado(meta) {
   return `Arcanos UI v${meta.version} — generado desde tokens.json (sha256 ${meta.hash.slice(0, 12)}), no editar.`;
 }
+
+/** Colapsa saltos de línea y espacios repetidos: para meter texto libre en un comentario de una línea. */
+export const unaLinea = (texto) => String(texto).replace(/[\s\u2028\u2029]+/g, " ").trim();

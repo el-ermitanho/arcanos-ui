@@ -70,9 +70,9 @@ test("rechaza dos estilos de texto con el mismo nombre", () => {
   assert.throws(() => leerTokens(j), /repetido.*titulo-pantalla/);
 });
 
-test("acepta longitudes con decimales y rechaza basura antes o después", () => {
-  assert.equal(leerTokens(con((x) => { x.spacing.tokens[0].value = "1.25px"; })).espacios[0].valor, 1.25);
-  for (const malo of ["x16px", "16pxx", "16", 16, "-4px"]) {
+test("acepta espaciado de letras con decimales y rechaza basura antes o después", () => {
+  assert.equal(leerTokens(con((x) => { x.type.groups[0].styles[0].letterSpacing = "1.25px"; })).estilos[0].espaciado, 1.25);
+  for (const malo of ["x16px", "16pxx", "16", 16, "-4px", "1.25px"]) {
     assert.throws(() => leerTokens(con((x) => { x.spacing.tokens[0].value = malo; })), /esp-1/, String(malo));
   }
 });

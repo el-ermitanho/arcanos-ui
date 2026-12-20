@@ -1,7 +1,7 @@
 // Salida para Android con Jetpack Compose y Material 3.
 
 import { aArgb } from "../color.mjs";
-import { camel, pascal, encabezado } from "../nombres.mjs";
+import { camel, pascal, encabezado, unaLinea } from "../nombres.mjs";
 
 export const PAQUETE = "io.github.el_ermitanho.arcanos.ui";
 
@@ -43,7 +43,8 @@ const ESTILOS_M3 = [
 // Forma de Material 3 → radio. extraLarge queda en el valor de Material (28 dp).
 export const FORMAS_M3 = { extraSmall: "radio-s", small: "radio-s", medium: "radio-l", large: "radio-l" };
 
-const kdoc = (texto, sangria) => (texto ? `${sangria}/** ${texto.replace(/\*\//g, "* /")} */\n` : "");
+const kdoc = (texto, sangria) =>
+  (texto ? `${sangria}/** ${unaLinea(texto).replace(/\*\//g, "* /").replace(/\/\*/g, "/ *")} */\n` : "");
 
 function exigir(nombres, usados, que) {
   for (const n of usados) if (!nombres.has(n)) throw new Error(`La salida Kotlin necesita el ${que} «${n}», que no está en tokens.json`);
