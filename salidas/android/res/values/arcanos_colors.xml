@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arcanos UI v1 — generado desde tokens.json (sha256 75ca664cba9d), no editar. -->
+<resources>
+    <!-- Azul noche de la marca. Barra superior, tarjeta destacada, íconos y cartas. En oscuro no se usa como fondo de pantalla: para eso está fondo. -->
+    <color name="arcanos_noche">#1f2a5c</color>
+    <!-- Durazno de la marca. Solo acento: la acción principal, lo seleccionado, un dato que importa. Nunca párrafos ni bordes de todo. Sobre fondo claro no sirve como texto (usa acento-texto). -->
+    <color name="arcanos_durazno">#f4a582</color>
+    <!-- Fondo de pantalla. Es el 60 % de lo que se ve: neutro y tranquilo. -->
+    <color name="arcanos_fondo">#fbf8f6</color>
+    <!-- Tarjetas, hojas y diálogos sobre fondo. -->
+    <color name="arcanos_superficie">#ffffff</color>
+    <!-- Campos de texto, filas seleccionadas, zonas hundidas dentro de una tarjeta. -->
+    <color name="arcanos_superficie_alta">#f1ece8</color>
+    <!-- Separadores y contorno de tarjetas cuando hace falta. Decorativo: no para controles. -->
+    <color name="arcanos_borde">#e4ddd8</color>
+    <!-- Contorno de campos, interruptores apagados y casillas (≥3:1). -->
+    <color name="arcanos_borde_control">#8a8fa8</color>
+    <!-- Texto principal y títulos. -->
+    <color name="arcanos_tinta">#1b2040</color>
+    <!-- Texto secundario: ayudas, metadatos, «hace 5 min». Nunca para el texto principal. -->
+    <color name="arcanos_tinta_tenue">#555b7a</color>
+    <!-- Botón principal (uno por pantalla), interruptor encendido, pestaña activa. -->
+    <color name="arcanos_primario">#1f2a5c</color>
+    <!-- Texto e íconos sobre primario. -->
+    <color name="arcanos_sobre_primario">#ffffff</color>
+    <!-- Botón tonal, chip seleccionado, tarjeta informativa. -->
+    <color name="arcanos_contenedor_primario">#dde1f5</color>
+    <!-- Texto sobre contenedor-primario. -->
+    <color name="arcanos_sobre_contenedor_primario">#1f2a5c</color>
+    <!-- El durazno cuando tiene que ser texto: un enlace, un número destacado, la etiqueta «Gemini». -->
+    <color name="arcanos_acento_texto">#a3471f</color>
+    <!-- Fondo de un aviso amable o de lo nuevo. Poca superficie. -->
+    <color name="arcanos_contenedor_acento">#fde3d6</color>
+    <!-- Texto sobre contenedor-acento. -->
+    <color name="arcanos_sobre_contenedor_acento">#4a1e0a</color>
+    <!-- Errores reales. Nunca durazno para un error. -->
+    <color name="arcanos_error">#b3261e</color>
+    <!-- Fondo de un mensaje de error. -->
+    <color name="arcanos_contenedor_error">#f9dedc</color>
+    <!-- Texto sobre contenedor-error. -->
+    <color name="arcanos_sobre_contenedor_error">#410e0b</color>
+    <!-- Confirmaciones y estados correctos (✓ sin avisos, PC en línea). -->
+    <color name="arcanos_exito">#2e6b4f</color>
+</resources>

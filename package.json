@@ -1,0 +1,14 @@
+{
+  "name": "arcanos-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fuente única de colores, letras y medidas de los Arcanos, y su generador.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "generar": "node generar.mjs",
+    "revisar": "node generar.mjs --revisar",
+    "test": "node --test pruebas/*.test.mjs"
+  }
+}
