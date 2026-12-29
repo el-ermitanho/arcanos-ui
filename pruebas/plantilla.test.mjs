@@ -4,9 +4,11 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "nod
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const raiz = new URL("..", import.meta.url).pathname;
-const script = join(raiz, "plantilla-app/revisar-tema.sh");
+const raiz = fileURLToPath(new URL("..", import.meta.url));
+// Con «/» y una ruta relativa, como en las apps: «C:\…» rompería el filtro por «:» del script.
+const script = join(raiz, "plantilla-app/revisar-tema.sh").replaceAll("\\", "/");
 
 function app(archivos) {
   const dir = mkdtempSync(join(tmpdir(), "app-"));
@@ -16,7 +18,7 @@ function app(archivos) {
   }
   return dir;
 }
-const correr = (dir) => spawnSync("bash", [script, join(dir, "src")], { encoding: "utf8" });
+const correr = (dir) => spawnSync("bash", [script, "src"], { cwd: dir, encoding: "utf8" });
 
 test("una app sin colores ni tamaños a mano pasa", () => {
   const dir = app({ "src/ui/Pantalla.kt": "Text(\"Hola\", style = MaterialTheme.typography.bodyLarge)\n" });

@@ -4,9 +4,10 @@ import { readFileSync, mkdtempSync, rmSync, writeFileSync, existsSync } from "no
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { generar as generarCon, generarPagina, ContrasteInsuficiente } from "../fuente/generador.mjs";
 
-const raiz = new URL("..", import.meta.url).pathname;
+const raiz = fileURLToPath(new URL("..", import.meta.url));
 const texto = () => readFileSync(join(raiz, "tokens.json"), "utf8");
 const certs = readFileSync(join(raiz, "fuente/recursos/fuentes_certs.xml"), "utf8");
 const generar = (t) => generarCon(t, certs);
