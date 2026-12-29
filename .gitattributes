@@ -1,0 +1,3 @@
+# Las salidas se comparan byte a byte con lo generado: siempre LF, también en Windows.
+* text=auto eol=lf
+*.bat text eol=crlf

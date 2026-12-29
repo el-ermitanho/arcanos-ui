@@ -19,7 +19,7 @@ function opcion(args, nombre, porDefecto) {
 function viejos(carpeta, archivos) {
   return Object.entries(archivos)
     .filter(([ruta, texto]) => !existsSync(join(carpeta, ruta)) || readFileSync(join(carpeta, ruta), "utf8") !== texto)
-    .map(([ruta]) => join(carpeta, ruta));
+    .map(([ruta]) => join(carpeta, ruta).replaceAll("\\", "/"));
 }
 
 function escribir(carpeta, archivos) {
